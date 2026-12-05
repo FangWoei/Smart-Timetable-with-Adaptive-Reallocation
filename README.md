@@ -104,11 +104,11 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for branch names and commit types.
 
 ## Team
 
-| Who       | Role                                                                         |
-| --------- | ---------------------------------------------------------------------------- |
-| Fang Woei | Backend, scheduling engine, database, security, Frontend and UI (everything) |
-| Ze Ling   | Frontend and UI                                                              |
-| Yi Jun    | Frontend and UI                                                              |
-| Alyssa    | Frontend and UI                                                              |
+| Who | Role |
+| --- | --- |
+| Fang Woei | Lead Programmer (Backend, FastAPI, CP-SAT scheduling engine, verification/reallocation, database integration) & Web Designer (Scheduler & UI layout) |
+| Ze Ling | Second Programmer (Scheduler & constraint logic, backend testing/debugging), System Architect (Architecture & flow diagrams) & Web Designer (UI/layout) |
+| Yi Jun | Database Designer (ERD & schema constraints) & Frontend Contributor (Home Dashboard, Import Data & UI design) |
+| Alyssa | Team Leader, Analyst & Frontend Contributor (Manage Lecturers & Subjects UI, Use Case Diagram, documentation & slides) |
 
 The full project plan is in [`docs/Timetable_Project_Master_Plan.md`](./docs/Timetable_Project_Master_Plan.md).
