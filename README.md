@@ -112,3 +112,4 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for branch names and commit types.
 | Alyssa    | Frontend and UI                                                              |
 
 The full project plan is in [`docs/Timetable_Project_Master_Plan.md`](./docs/Timetable_Project_Master_Plan.md).
+MAL2020 December Timetable+ Presentation YouTube Link : https://youtu.be/V-Wtcm99cFY?si=nqogr8Ho9pB2iNxA

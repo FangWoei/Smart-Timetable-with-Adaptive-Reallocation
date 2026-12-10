@@ -1,13 +1,12 @@
 import { getToken, supabase } from "./auth/supabase.js";
-import { startTask } from "./loading/progress.js";
-
+import { startTask, taskKey } from "./loading/progress.js";
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
 
 // Adds the login token to a request. If the server says the login is no longer
 // valid, it first tries to renew it, and only then logs the user out.
 async function authedFetch(url, options = {}) {
-  const endTask = startTask(); // the loading bar follows every API call
+  const endTask = startTask(taskKey(options.method ?? "GET", url)); // the loading bar follows every API call
   try {
     const send = (token) => {
       const headers = { ...options.headers };

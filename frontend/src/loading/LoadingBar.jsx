@@ -1,20 +1,27 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { getSnapshot, subscribe } from "./progress.js";
+import { estimate, getSnapshot, subscribe } from "./progress.js";
 
 const SHOW_AFTER_MS = 150; // quick calls never flash the overlay
 const RING = 2 * Math.PI * 38; // circumference of the progress ring
 
 // While anything is loading, the whole screen is covered by a see-through
 // layer (so nothing can be clicked) with a progress ring and the percentage
-// in the middle. Dots orbit the ring. The percentage follows finished requests
-// and creeps forward while waiting; it holds at 90% until everything is done.
+// in the middle. Dots orbit the ring. The percentage follows the clock against
+// how long each kind of request usually takes (learned, see progress.js) and
+// holds at 90% until everything is really done.
 export default function LoadingBar() {
-  const { active, total, done } = useSyncExternalStore(subscribe, getSnapshot);
+  const snap = useSyncExternalStore(subscribe, getSnapshot);
+  const { active } = snap;
   const [pct, setPct] = useState(0);
+  const [info, setInfo] = useState({
+    secondsLeft: 0,
+    label: "Loading",
+    overrun: false,
+  });
   const [shown, setShown] = useState(false);
-  const live = useRef({ active, total, done });
+  const live = useRef(snap);
   useEffect(() => {
-    live.current = { active, total, done };
+    live.current = snap;
   });
 
   const busy = active > 0;
@@ -26,11 +33,13 @@ export default function LoadingBar() {
         document.activeElement?.blur?.(); // Enter / Space cannot trigger a button underneath
       }, SHOW_AFTER_MS);
       const id = setInterval(() => {
-        const { total: t, done: d } = live.current;
-        const ceiling = Math.min(90, 20 + 70 * (t ? d / t : 0));
-        setPct((p) => {
-          const from = p >= 100 ? 20 : p;
-          return Math.min(90, from + Math.max(0.4, (ceiling - from) * 0.12));
+        const e = estimate(live.current);
+        // Follows the clock against the learned estimate; never moves backwards
+        setPct((p) => Math.max(p >= 100 ? 0 : p, e.pct));
+        setInfo({
+          secondsLeft: e.secondsLeft,
+          label: e.label,
+          overrun: e.overrun,
         });
       }, 120);
       return () => {
@@ -97,7 +106,16 @@ export default function LoadingBar() {
             {value}%
           </span>
         </div>
-        <p className="text-sm font-medium text-ink-2">Loading, please wait…</p>
+        <div className="text-center">
+          <p className="text-sm font-medium text-ink-2">{info.label}…</p>
+          <p className="mt-0.5 text-xs tabular-nums text-ink-4">
+            {info.overrun
+              ? "Taking a bit longer than usual…"
+              : info.secondsLeft > 1
+                ? `About ${info.secondsLeft} seconds left`
+                : "Almost done"}
+          </p>
+        </div>
       </div>
     </div>
   );
